@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fitness Recommendation System</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+/* Layout */
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 30px;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 25px;
+    width: 320px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Right bigger card */
+.result-card {
+    width: 400px;
+}
+
+/* Titles */
+h3 {
+    margin-top: 0;
+}
+
+/* Highlight status */
+.status {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Sections */
+.section {
+    margin-top: 15px;
+    padding: 10px;
+    border-left: 5px solid #4CAF50;
+    background: #f9f9f9;
+    border-radius: 5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>FITNESS RECOMMENDATION SYSTEM</h1>
+
+<div class="container">
+
+    <!-- LEFT CARD -->
+    <div class="card">
+        <h3>👤 Your Details</h3>
+        <p id="details"></p>
+    </div>
+
+    <!-- RIGHT CARD -->
+    <div class="card result-card">
+        <h3>📊 Your BMI Status</h3>
+
+        <p id="bmi"></p>
+        <p id="status" class="status"></p>
+
+        <div class="section">
+            <h4>🥗 Diet Recommendation</h4>
+            <p id="diet"></p>
+        </div>
+
+        <div class="section">
+            <h4>🏃 Exercise Recommendation</h4>
+            <p id="exercise"></p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+// Get data
+let name = localStorage.getItem("name");
+let age = localStorage.getItem("age");
+let height = localStorage.getItem("height") / 100;
+let weight = localStorage.getItem("weight");
+let health = localStorage.getItem("health");
+
+// Show details
+document.getElementById("details").innerHTML =
+    "Name: " + name + "<br>" +
+    "Age: " + age + "<br>" +
+    "Height: " + (height*100) + " cm<br>" +
+    "Weight: " + weight + " kg<br>" +
+    "Health Concern: " + health;
+
+// BMI
+let bmi = (weight / (height * height)).toFixed(2);
+
+let status = "";
+let color = "";
+
+if (bmi < 18.5) {
+    status = "Underweight";
+    color = "blue";
+}
+else if (bmi < 25) {
+    status = "Normal";
+    color = "green";
+}
+else if (bmi < 30) {
+    status = "Overweight";
+    color = "orange";
+}
+else {
+    status = "Obese";
+    color = "red";
+}
+
+document.getElementById("bmi").innerText = name + ", your BMI is " + bmi;
+
+let statusEl = document.getElementById("status");
+statusEl.innerText = "Status: " + status;
+statusEl.style.color = color;
+
+// Recommendations
+let diet = "";
+let exercise = "";
+
+// BMI based
+if(status === "Underweight"){
+    diet = "Banana, Milk, Rice, Nuts, Eggs";
+    exercise = "Light yoga, strength training";
+}
+else if(status === "Normal"){
+    diet = "Fruits, Vegetables, Whole grains";
+    exercise = "Jogging, Cycling, Yoga";
+}
+else{
+    diet = "Apple, Oats, Salad, Green tea";
+    exercise = "Running, Cardio, Skipping";
+}
+
+// Health based
+if(health === "diabetes"){
+    diet += " | Avoid sugar, Eat whole grains";
+    exercise += " | Walking daily";
+}
+
+if(health === "obesity"){
+    diet += " | Avoid junk food";
+    exercise += " | HIIT workouts";
+}
+
+if(health === "hypertension"){
+    diet += " | Low salt foods";
+    exercise += " | Meditation, walking";
+}
+
+document.getElementById("diet").innerText = diet;
+document.getElementById("exercise").innerText = exercise;
+
+</script>
+
+</body>
+</html>

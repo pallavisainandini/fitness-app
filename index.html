@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fitness Recommendation System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        h1 {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+        }
+
+        .login-box {
+            background: white;
+            width: 300px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Heading -->
+    <h1>WELCOME TO FITNESS RECOMMENDATION SYSTEM</h1>
+
+    <!-- Login Box -->
+    <div class="login-box">
+        <h2>Login</h2>
+
+        <input type="text" id="email" placeholder="Enter Email or Phone"><br>
+        <input type="password" id="password" placeholder="Enter Password"><br>
+
+        <button onclick="validateLogin()">Login</button>
+
+        <p id="error-msg" class="error"></p>
+    </div>
+  
+    <!-- User Details Form (hidden initially) -->
+<div class="login-box" id="detailsForm" style="display:none;">
+    <h2>User Details</h2>
+
+    <input type="text" placeholder="Enter Name"><br>
+    <input type="number" id="age" placeholder="Enter Age"><br>
+<input type="number" id="height" placeholder="Enter Height (in cm)"><br>
+<input type="number" id="weight" placeholder="Enter Weight (in kg)"><br>
+
+<p id="form-error" class="error"></p>
+
+<button onclick="validateDetails()">Submit</button>
+
+    <!-- Health Concern -->
+    <select id="health" onchange="updateMedications()">
+        <option value="">Select Health Concern</option>
+        <option value="obesity">Obesity</option>
+        <option value="diabetes">Diabetes</option>
+        <option value="hypertension">Hypertension</option>
+        <option value="asthma">Asthma</option>
+        <option value="thyroid">Thyroid</option>
+        <option value="heart">Heart Disease</option>
+        <option value="anemia">Anemia</option>
+        <option value="arthritis">Arthritis</option>
+        <option value="depression">Depression</option>
+        <option value="pcos">PCOS</option>
+    </select><br>
+
+    <!-- Medication Dropdown -->
+    <select id="medication">
+        <option value="">Select Medication</option>
+    </select>
+</div>  
+
+
+
+    <script>
+        
+     function validateLogin() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let errorMsg = document.getElementById("error-msg");
+
+    // Email format check
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if (!email.match(emailPattern) && isNaN(email)) {
+        errorMsg.innerText = "Invalid input, please check";
+        return;
+    }
+
+    // If everything is fine
+    errorMsg.style.color = "green";
+    window.location.href = "details.html";
+// Show form
+     document.getElementById("detailsForm").style.display = "block";
+        
+
+     function updateMedications() {
+    let health = document.getElementById("health").value;
+    let medDropdown = document.getElementById("medication");
+
+    medDropdown.innerHTML = "<option>Select Medication</option>";
+
+    let meds = {
+        obesity: ["Orlistat", "Phentermine", "Liraglutide", "Semaglutide", "Bupropion"],
+        diabetes: ["Metformin", "Insulin", "Glipizide", "Sitagliptin", "Canagliflozin"],
+        hypertension: ["Amlodipine", "Lisinopril", "Losartan", "Metoprolol", "Hydrochlorothiazide"],
+        asthma: ["Albuterol", "Budesonide", "Fluticasone", "Montelukast", "Salmeterol"],
+        thyroid: ["Levothyroxine", "Methimazole", "Propylthiouracil", "Liothyronine", "Iodine"],
+        heart: ["Aspirin", "Atorvastatin", "Clopidogrel", "Nitroglycerin", "Warfarin"],
+        anemia: ["Iron Supplements", "Folic Acid", "Vitamin B12", "Erythropoietin", "Ferrous Sulfate"],
+        arthritis: ["Ibuprofen", "Naproxen", "Diclofenac", "Methotrexate", "Celecoxib"],
+        depression: ["Fluoxetine", "Sertraline", "Citalopram", "Escitalopram", "Paroxetine"],
+        pcos: ["Metformin", "Clomiphene", "Letrozole", "Spironolactone", "Birth Control Pills"]
+    };
+
+    if (meds[health]) {
+        meds[health].forEach(function(med) {
+            let option = document.createElement("option");
+            option.text = med;
+            medDropdown.add(option);
+        });
+    }
+
+
+function validateDetails() {
+    let age = document.getElementById("age").value;
+    let height = document.getElementById("height").value;
+    let weight = document.getElementById("weight").value;
+    let error = document.getElementById("form-error");
+
+    error.style.color = "red";
+
+    // Check Age
+    if (age === "" || age <= 0) {
+        error.innerText = "Please enter age correctly";
+        return;
+    }
+
+    // Check Height
+    if (height === "" || height <= 0) {
+        error.innerText = "Please enter height correctly";
+        return;
+    }
+
+    // Check Weight
+    if (weight === "" || weight <= 0) {
+        error.innerText = "Please enter weight correctly";
+        return;
+    }
+
+    // If all correct
+    error.style.color = "green";
+    error.innerText = "Details submitted successfully!";
+}
+     }
+    }
+    </script>
+    
+</body>
+</html>  

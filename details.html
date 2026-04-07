@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fitness Recommendation System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        h1 {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+        }
+
+        .box {
+            background: white;
+            width: 320px;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            border: none;}
+                
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>FITNESS RECOMMENDATION SYSTEM</h1>
+
+<div class="box">
+    <h2>User Details</h2>
+    <input type="text" id="name" placeholder="Enter Name"><br>
+    <input type="number" id="age" placeholder="Enter Age"><br>
+    <input type="number" id="height" placeholder="Enter Height (cm)"><br>
+    <input type="number" id="weight" placeholder="Enter Weight (kg)"><br>
+
+    <!-- Health -->
+    <select id="health" onchange="updateMedications()">
+        <option value="">Select Health Concern</option>
+        <option value="obesity">Obesity</option>
+        <option value="diabetes">Diabetes</option>
+        <option value="hypertension">Hypertension</option>
+        <option value="asthma">Asthma</option>
+        <option value="thyroid">Thyroid</option>
+        <option value="heart">Heart Disease</option>
+        <option value="anemia">Anemia</option>
+        <option value="arthritis">Arthritis</option>
+        <option value="depression">Depression</option>
+        <option value="pcos">PCOS</option>
+    </select>
+
+    <!-- Medication -->
+    <select id="medication">
+        <option>Select Medication</option>
+    </select>
+
+    <p id="msg" class="error"></p>
+
+    <button onclick="goToResult()">Submit</button>
+
+</div>
+
+<script>
+
+function updateMedications() {
+    let health = document.getElementById("health").value;
+    let med = document.getElementById("medication");
+
+    med.innerHTML = "<option>Select Medication</option>";
+
+    let meds = {
+        obesity: ["Orlistat","Phentermine","Liraglutide","Semaglutide","Bupropion"],
+        diabetes: ["Metformin","Insulin","Glipizide","Sitagliptin","Canagliflozin"],
+        hypertension: ["Amlodipine","Lisinopril","Losartan","Metoprolol","Hydrochlorothiazide"],
+        asthma: ["Albuterol","Budesonide","Fluticasone","Montelukast","Salmeterol"],
+        thyroid: ["Levothyroxine","Methimazole","Propylthiouracil","Liothyronine","Iodine"],
+        heart: ["Aspirin","Atorvastatin","Clopidogrel","Nitroglycerin","Warfarin"],
+        anemia: ["Iron Supplements","Folic Acid","Vitamin B12","Erythropoietin","Ferrous Sulfate"],
+        arthritis: ["Ibuprofen","Naproxen","Diclofenac","Methotrexate","Celecoxib"],
+        depression: ["Fluoxetine","Sertraline","Citalopram","Escitalopram","Paroxetine"],
+        pcos: ["Metformin","Clomiphene","Letrozole","Spironolactone","Birth Control Pills"]
+    };
+
+    if (meds[health]) {
+        meds[health].forEach(m => {
+            let option = document.createElement("option");
+            option.text = m;
+            med.add(option);
+        });
+    }
+
+
+} 
+
+ 
+
+function goToResult() {
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let height = document.getElementById("height").value;
+    let weight = document.getElementById("weight").value;
+    let health = document.getElementById("health").value;
+
+    if (name === "") {
+        alert("Please enter your name");
+        return;
+    }
+
+    if (age <= 0 || age === "") {
+        alert("Please enter age correctly");
+        return;
+    }
+
+    if (height <= 0 || height === "") {
+        alert("Please enter height correctly");
+        return;
+    }
+
+    if (weight <= 0 || weight === "") {
+        alert("Please enter weight correctly");
+        return;
+    }
+
+    // store data
+    localStorage.setItem("name", name);
+    localStorage.setItem("age", age);
+    localStorage.setItem("height", height);
+    localStorage.setItem("weight", weight);
+    localStorage.setItem("health", health);
+
+    // redirect
+    window.location.href = "result.html";
+}
+
+    msg.style.color = "green";
+    msg.innerText = "Details submitted!";
+
+</script>
+
+</body>
+</html>
